@@ -1,0 +1,33 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Problem Statement Input",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "architecture_costing_agent",
+      "type": "Agent",
+      "label": "Architecture & Costing Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69848b3b38c06c33b0302df8"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Credit Estimate Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "architecture_costing_agent"
+    },
+    {
+      "source": "architecture_costing_agent",
+      "target": "output_node"
+    }
+  ]
+}

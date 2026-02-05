@@ -1,0 +1,271 @@
+{
+  "agent_name": "Architecture & Costing Agent",
+  "agent_id": "69848b3b38c06c33b0302df8",
+  "agent_purpose": "credit_calculator",
+  "description": "Schema for Architecture & Costing Agent that analyzes problem statements and returns comprehensive credit estimates including architecture recommendations, component breakdowns, token estimates, and detailed cost calculations",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "architecture": {
+        "pattern": "string",
+        "description": "string",
+        "diagram_description": "string"
+      },
+      "components": {
+        "agents": [
+          {
+            "name": "string",
+            "type": "string",
+            "purpose": "string",
+            "model": "string",
+            "cost_credits": "number"
+          }
+        ],
+        "knowledge_bases": [
+          {
+            "name": "string",
+            "purpose": "string",
+            "cost_credits": "number"
+          }
+        ],
+        "tools": [
+          {
+            "name": "string",
+            "type": "string",
+            "estimated_monthly_executions": "number",
+            "cost_per_execution_credits": "number"
+          }
+        ],
+        "sessions_memory": {
+          "estimated_messages_per_month": "number",
+          "cost_credits": "number"
+        }
+      },
+      "token_estimates": {
+        "model_used": "string",
+        "avg_tokens_per_interaction": "number",
+        "input_tokens_percentage": "number",
+        "output_tokens_percentage": "number",
+        "monthly_queries": "number",
+        "monthly_input_tokens": "number",
+        "monthly_output_tokens": "number"
+      },
+      "cost_breakdown": {
+        "one_time_setup": {
+          "agent_creation": "number",
+          "knowledge_base_creation": "number",
+          "total_credits": "number"
+        },
+        "monthly_recurring": {
+          "input_token_cost": "number",
+          "output_token_cost": "number",
+          "tool_executions": "number",
+          "session_memory": "number",
+          "total_credits": "number"
+        },
+        "grand_total_first_month": "number",
+        "monthly_total_ongoing": "number"
+      },
+      "cost_in_usd": {
+        "one_time_setup": "number",
+        "monthly_recurring": "number",
+        "first_month_total": "number"
+      },
+      "recommendations": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "architecture": {
+        "pattern": "manager_with_subagents",
+        "description": "This architecture is chosen to handle the complex functionalities involving document search, urgent issue detection, and Slack notifications.",
+        "diagram_description": "A manager agent oversees specialized sub-agents: one for handling queries and document search, and another for monitoring and sending Slack notifications for urgent issues."
+      },
+      "components": {
+        "agents": [
+          {
+            "name": "Query Handler Agent",
+            "type": "subagent",
+            "purpose": "Handles user queries, performs document search in the knowledge base",
+            "model": "gpt-4o",
+            "cost_credits": 100
+          },
+          {
+            "name": "Alert Notification Agent",
+            "type": "subagent",
+            "purpose": "Monitors interactions to detect urgent issues and sends Slack notifications",
+            "model": "gpt-3.5-turbo",
+            "cost_credits": 100
+          },
+          {
+            "name": "Manager Agent",
+            "type": "manager",
+            "purpose": "Coordinates tasks between subagents",
+            "model": "gpt-3.5-turbo",
+            "cost_credits": 100
+          }
+        ],
+        "knowledge_bases": [
+          {
+            "name": "Company Documents KB",
+            "purpose": "Contains searchable company documents for customer support queries",
+            "cost_credits": 200
+          }
+        ],
+        "tools": [
+          {
+            "name": "Slack",
+            "type": "slack",
+            "estimated_monthly_executions": 150,
+            "cost_per_execution_credits": 10
+          }
+        ],
+        "sessions_memory": {
+          "estimated_messages_per_month": 2500,
+          "cost_credits": 125
+        }
+      },
+      "token_estimates": {
+        "model_used": "gpt-4o",
+        "avg_tokens_per_interaction": 5000,
+        "input_tokens_percentage": 60,
+        "output_tokens_percentage": 40,
+        "monthly_queries": 1500,
+        "monthly_input_tokens": 4500000,
+        "monthly_output_tokens": 3000000
+      },
+      "cost_breakdown": {
+        "one_time_setup": {
+          "agent_creation": 300,
+          "knowledge_base_creation": 200,
+          "total_credits": 500
+        },
+        "monthly_recurring": {
+          "input_token_cost": 1125,
+          "output_token_cost": 3000,
+          "tool_executions": 1500,
+          "session_memory": 125,
+          "total_credits": 5750
+        },
+        "grand_total_first_month": 6250,
+        "monthly_total_ongoing": 5750
+      },
+      "cost_in_usd": {
+        "one_time_setup": 5.0,
+        "monthly_recurring": 57.5,
+        "first_month_total": 62.5
+      },
+      "recommendations": [
+        "Consider optimizing token usage by refining the scope of document search to essential sections.",
+        "Monitor Slack notifications to ensure only critical issues are flagged, reducing unnecessary tool executions."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Architecture & Costing Agent",
+      "timestamp": "2023-11-24T10:20:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-05T12:22:36.460880",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "architecture": {
+        "pattern": "manager_with_subagents",
+        "description": "This architecture is chosen to handle the complex functionalities involving document search, urgent issue detection, and Slack notifications.",
+        "diagram_description": "A manager agent oversees specialized sub-agents: one for handling queries and document search, and another for monitoring and sending Slack notifications for urgent issues."
+      },
+      "components": {
+        "agents": [
+          {
+            "name": "Query Handler Agent",
+            "type": "subagent",
+            "purpose": "Handles user queries, performs document search in the knowledge base",
+            "model": "gpt-4o",
+            "cost_credits": 100
+          },
+          {
+            "name": "Alert Notification Agent",
+            "type": "subagent",
+            "purpose": "Monitors interactions to detect urgent issues and sends Slack notifications",
+            "model": "gpt-3.5-turbo",
+            "cost_credits": 100
+          },
+          {
+            "name": "Manager Agent",
+            "type": "manager",
+            "purpose": "Coordinates tasks between subagents",
+            "model": "gpt-3.5-turbo",
+            "cost_credits": 100
+          }
+        ],
+        "knowledge_bases": [
+          {
+            "name": "Company Documents KB",
+            "purpose": "Contains searchable company documents for customer support queries",
+            "cost_credits": 200
+          }
+        ],
+        "tools": [
+          {
+            "name": "Slack",
+            "type": "slack",
+            "estimated_monthly_executions": 150,
+            "cost_per_execution_credits": 10
+          }
+        ],
+        "sessions_memory": {
+          "estimated_messages_per_month": 2500,
+          "cost_credits": 125
+        }
+      },
+      "token_estimates": {
+        "model_used": "gpt-4o",
+        "avg_tokens_per_interaction": 5000,
+        "input_tokens_percentage": 60,
+        "output_tokens_percentage": 40,
+        "monthly_queries": 1500,
+        "monthly_input_tokens": 4500000,
+        "monthly_output_tokens": 3000000
+      },
+      "cost_breakdown": {
+        "one_time_setup": {
+          "agent_creation": 300,
+          "knowledge_base_creation": 200,
+          "total_credits": 500
+        },
+        "monthly_recurring": {
+          "input_token_cost": 1125,
+          "output_token_cost": 3000,
+          "tool_executions": 1500,
+          "session_memory": 125,
+          "total_credits": 5750
+        },
+        "grand_total_first_month": 6250,
+        "monthly_total_ongoing": 5750
+      },
+      "cost_in_usd": {
+        "one_time_setup": 5.0,
+        "monthly_recurring": 57.5,
+        "first_month_total": 62.5
+      },
+      "recommendations": [
+        "Consider optimizing token usage by refining the scope of document search to essential sections.",
+        "Monitor Slack notifications to ensure only critical issues are flagged, reducing unnecessary tool executions."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Architecture & Costing Agent",
+      "timestamp": "2023-11-24T10:20:00Z"
+    }
+  },
+  "test_passed": true
+}
